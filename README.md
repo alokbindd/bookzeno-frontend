@@ -1,5 +1,15 @@
 ## BookZeno Frontend
 
+**Live Site**: [`bookzeno.vercel.app`](https://bookzeno.vercel.app)  
+**Backend Repo**: [`BookZeno Backend`](https://github.com/alokbindd/bookzeno-backend.git)
+
+**Built with**:  
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) 
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0EA5E9?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?logo=vercel&logoColor=white)
+
 ### Project Overview
 
 BookZeno is a **modern online bookstore platform** that allows users to browse books, view detailed descriptions, manage their cart, place orders, and track their purchases.  
