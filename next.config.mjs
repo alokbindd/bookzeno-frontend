@@ -3,11 +3,12 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+
   images: {
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "13.201.84.104",
+        protocol: "https",
+        hostname: "bookzeno-backend-vueb.onrender.com",
         pathname: "/**",
       },
       {
