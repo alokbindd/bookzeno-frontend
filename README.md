@@ -90,7 +90,6 @@ The frontend:
 
 - **API Communication**
   - Built-in **`fetch`** with a custom abstraction `apiFetch` in `lib/api.ts`.
-  - **Next.js API routes** under `app/api/proxy/*` used as a **proxy layer** to the backend to avoid CORS issues and keep calls same-origin.
 
 - **State Management**
   - **React Context + Hooks**:
@@ -120,7 +119,6 @@ The frontend is structured around a **component-based architecture** with a clea
     - Auth routes: `/login`, `/register`, `/forgot-password`, `/reset-password/[uid]/[token]`, `/activate/[uid]/[token]`.
     - Account routes: `/account`, `/account/dashboard`, `/account/orders`, `/account/orders/[order_number]`, `/account/profile`, `/account/change-password`, `/account/security`.
     - Payment routes: `/payment/[order_id]`, `/payment/callback`, `/payment-success`, `/order-success/[order_id]`.
-    - API proxy routes: `/api/proxy/[...path]`, `/api/proxy/api/category`, etc.
 
 - **Component-Based Architecture**
   - **Layout components** (e.g. `app/layout.tsx`) provide the global shell, fonts, theme, and providers.
@@ -132,7 +130,7 @@ The frontend is structured around a **component-based architecture** with a clea
   - All backend interaction is centralized in `lib/api.ts`:
     - Shared `apiFetch` wrapper:
       - Adds auth headers from local storage.
-      - Routes all requests through `/api/proxy` to the backend.
+      - Sends requests directly to the backend API.
       - Handles JSON parsing, error normalization, and 401 token-refresh logic.
     - Domain-specific functions:
       - Books: `getBooks`, `searchBooks`, `getBookBySlug`, `getBookReviews`, `submitBookReview`, `deleteBookReview`.
@@ -221,7 +219,7 @@ package.json          # Dependencies and scripts
 
 **Folder responsibilities:**
 
-- **`app/`**: Routing, layouts, and top-level pages using the Next.js App Router. Also contains API proxy routes under `app/api/proxy/*`.
+- **`app/`**: Routing, layouts, and top-level pages using the Next.js App Router.
 - **`components/`**: All reusable and page-level components, including the design system components under `components/ui/`.
 - **`lib/`**: Core client-side libraries such as the API client, contexts, data types, and general utilities.
 - **`hooks/`**: Custom React hooks for shared behavior (e.g. toast handling, responsive detection).
@@ -256,17 +254,6 @@ pnpm install
 yarn install
 ```
 
-#### Configure Environment Variables
-
-Create a `.env.local` file in the project root and add the required variables (see [Environment Variables](#environment-variables)).
-
-Example:
-
-```bash
-NEXT_PUBLIC_API_BASE_URL=https://api.your-backend-domain.com
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-```
-
 #### Start the Development Server
 
 ```bash
@@ -283,50 +270,13 @@ npm run lint
 
 ---
 
-### Environment Variables
-
-The frontend uses environment variables to configure backend endpoints and SSR behavior.
-
-Common variables:
-
-- **`NEXT_PUBLIC_API_BASE_URL`**
-  - **Purpose**: Base URL of the **backend API**.
-  - **Usage**:
-    - Used in API proxy routes under `app/api/proxy/*` to forward requests to the backend.
-    - Used in places like `lib/cart-context.tsx` and `components/book-card.tsx` to construct absolute image URLs.
-  - **Example**:
-    ```bash
-    NEXT_PUBLIC_API_BASE_URL=https://api.bookzeno.com
-    ```
-
-- **`NEXT_PUBLIC_BASE_URL`**
-  - **Purpose**: The base URL of the **frontend application** itself.
-  - **Usage**:
-    - Used in `lib/api.ts` in SSR contexts where `fetch` needs an absolute URL (`process.env.NEXT_PUBLIC_BASE_URL + "/api/proxy/..."`).
-  - **Example**:
-    ```bash
-    NEXT_PUBLIC_BASE_URL=http://localhost:3000
-    ```
-
-> Note: All `NEXT_PUBLIC_*` environment variables are exposed to the browser, so **never store secrets** in them.
-
----
-
 ### API Integration
 
 The frontend communicates with the backend via:
 
-1. **Next.js API Proxy Routes**
-   - Located under `app/api/proxy/*`.
-   - All external backend calls are made to **relative URLs** (e.g. `/api/proxy/api/books/`) on the frontend origin.
-   - The proxy routes:
-     - Read `NEXT_PUBLIC_API_BASE_URL`.
-     - Forward the request to the backend (e.g. `https://api.bookzeno.com/api/books/`).
-     - Return the response to the frontend, avoiding CORS and simplifying deployment.
-
-2. **Centralized API Client (`lib/api.ts`)**
+1. **Centralized API Client (`lib/api.ts`)**
    - **`apiFetch(endpoint, options)`**:
-     - Prepends `/api/proxy` to the endpoint (e.g. `api/books/` → `/api/proxy/api/books/`).
+  - Sends requests directly to `https://bookzeno-backend-vueb.onrender.com`.
      - Attaches `Authorization: Bearer <access_token>` header if available.
      - Handles JSON vs text responses and normalizes errors to an `APIError` class.
      - Supports automatic token refresh on 401 responses via `refreshAccessToken()`.
@@ -398,7 +348,6 @@ This runs `next start`, serving the production build (by default on port 3000).
 - **Vercel (Recommended)**
   - Import the GitHub repository into Vercel.
   - Vercel automatically detects Next.js and configures build & output.
-  - Set environment variables (`NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_BASE_URL`) in the Vercel project settings.
   - Build command: `npm run build`, Start command: `npm start` (or Vercel’s default Next.js settings).
 
 - **Custom Node.js / Docker Hosting**
@@ -414,7 +363,7 @@ This runs `next start`, serving the production build (by default on port 3000).
     ```
   - Configure environment variables at the platform level.
 
-> Ensure the backend API is reachable from the deployed frontend and that `NEXT_PUBLIC_API_BASE_URL` is set to the correct backend URL.
+> Ensure the backend API is reachable from the deployed frontend and allows cross-origin requests from the frontend domain.
 
 ---
 

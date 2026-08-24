@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { CheckCircle, XCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { API_BASE_URL } from "@/lib/api"
 
 interface ActivationPageProps {
   params: Promise<{ uid: string; token: string }>
@@ -21,7 +22,7 @@ export default function ActivationPage({ params }: ActivationPageProps) {
       try {
         const { uid, token } = await params
 
-        const response = await fetch(`/api/proxy/api/accounts/activate/${uid}/${token}/`, {
+        const response = await fetch(`${API_BASE_URL}/api/accounts/activate/${uid}/${token}/`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

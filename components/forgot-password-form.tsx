@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
+import { API_BASE_URL } from "@/lib/api"
 
 export function ForgotPasswordForm() {
   const [loading, setLoading] = useState(false)
@@ -15,7 +16,7 @@ export function ForgotPasswordForm() {
     setLoading(true)
 
     try {
-      const response = await fetch("/api/proxy/api/accounts/password-reset/", {
+      const response = await fetch(`${API_BASE_URL}/api/accounts/password-reset/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

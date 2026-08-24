@@ -1,5 +1,4 @@
-// Use Next.js API proxy to avoid CORS issues and keep requests same-origin
-const API_BASE_URL = "/api/proxy"
+export const API_BASE_URL = "https://bookzeno-backend-vueb.onrender.com"
 
 // Custom error class for API errors
 export class APIError extends Error {
@@ -65,13 +64,7 @@ export async function apiFetch(
   options: RequestInit = {},
   retryCount = 0
 ): Promise<any> {
-  let url = `${API_BASE_URL}/${endpoint}`
-  
-  // On the server, fetch requires absolute URLs
-  if (typeof window === "undefined") {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
-    url = `${baseUrl}${url}`
-  }
+  const url = `${API_BASE_URL}/${endpoint}`
 
   const headers = new Headers(options.headers || {})
 
@@ -265,7 +258,6 @@ export async function deleteBookReview(slug: string) {
 // ==================== CATEGORIES ====================
 export async function getCategories() {
   try {
-    // Use the proxy endpoint to avoid CORS issues
     const data = await apiFetch("api/category/")
     
     // Handle different response formats

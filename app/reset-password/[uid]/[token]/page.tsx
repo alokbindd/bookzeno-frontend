@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
+import { API_BASE_URL } from "@/lib/api"
 
 interface ResetPasswordPageProps {
   params: Promise<{ uid: string; token: string }>
@@ -25,7 +26,7 @@ export default function ResetPasswordPage({ params }: ResetPasswordPageProps) {
     try {
       const { uid, token } = await params
 
-      const response = await fetch(`/api/proxy/api/accounts/password-reset-confirm/${uid}/${token}/`, {
+      const response = await fetch(`${API_BASE_URL}/api/accounts/password-reset-confirm/${uid}/${token}/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
+import { API_BASE_URL } from "@/lib/api"
 
 export function ChangePasswordForm() {
   const router = useRouter()
@@ -28,7 +29,7 @@ export function ChangePasswordForm() {
     setLoading(true)
 
     try {
-      const response = await fetch("/api/proxy/api/accounts/change-password/", {
+      const response = await fetch(`${API_BASE_URL}/api/accounts/change-password/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

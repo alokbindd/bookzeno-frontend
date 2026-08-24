@@ -6,6 +6,7 @@ import { Star, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/lib/cart-context"
 import type { Book } from "@/lib/data"
+import { API_BASE_URL } from "@/lib/api"
 
 export function BookCard({ book }: { book: Book }) {
   const { addToCart } = useCart()
@@ -36,9 +37,7 @@ export function BookCard({ book }: { book: Book }) {
 
   // If the image is a relative path, prepend the API base URL
   if (coverImage && !coverImage.startsWith("http")) {
-    const apiBase =
-      process.env.NEXT_PUBLIC_API_BASE_URL 
-    coverImage = `${apiBase}${coverImage}`
+    coverImage = `${API_BASE_URL}${coverImage}`
   }
 
   // Use placeholder if no image available

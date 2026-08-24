@@ -8,13 +8,8 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "bookzeno-backend-vueb.onrender.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "bookzeno-s3.s3.amazonaws.com",
-        pathname: "/**",
+        hostname: "slxggqukzhfjduoedwht.supabase.co",
+        pathname: "/storage/v1/object/public/BookZeno-Media/**",
       },
     ],
   },

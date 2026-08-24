@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { BookCard } from "@/components/book-card"
 import type { Book, Category } from "@/lib/data"
+import { API_BASE_URL } from "@/lib/api"
 
 type SortOption = "price-low" | "price-high" | "rating" | "newest"
 
@@ -32,7 +33,7 @@ export function BooksPageClient({ initialData, categories }: BooksPageClientProp
   const fetchPage = async (page: number) => {
     try {
       setLoading(true)
-      const res = await fetch(`/api/proxy/api/books/?page=${page}`)
+      const res = await fetch(`${API_BASE_URL}/api/books/?page=${page}`)
       const data = await res.json()
       const normalizedResults: Book[] = (data.results || []).map((b: any) => ({
         ...b,
@@ -64,7 +65,7 @@ export function BooksPageClient({ initialData, categories }: BooksPageClientProp
         await fetchPage(1)
         return
       }
-      const res = await fetch(`/api/proxy/api/category/${slug}/`)
+      const res = await fetch(`${API_BASE_URL}/api/category/${slug}/`)
       const data = await res.json()
       const list: any[] =
         Array.isArray(data)

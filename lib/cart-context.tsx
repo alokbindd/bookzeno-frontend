@@ -8,6 +8,7 @@ import {
   decrementCartItem as apiDecrementCartItem,
   clearCart as apiClearCart,
   APIError,
+  API_BASE_URL,
 } from "./api"
 
 export interface CartItem {
@@ -83,9 +84,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             undefined
 
           if (bookImage && !bookImage.startsWith("http")) {
-            const apiBase =
-              process.env.NEXT_PUBLIC_API_BASE_URL 
-            bookImage = `${apiBase}${bookImage}`
+            bookImage = `${API_BASE_URL}${bookImage}`
           }
 
           return {
@@ -151,9 +150,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           undefined
 
         if (bookImage && !bookImage.startsWith("http")) {
-          const apiBase =
-            process.env.NEXT_PUBLIC_API_BASE_URL 
-          bookImage = `${apiBase}${bookImage}`
+            bookImage = `${API_BASE_URL}${bookImage}`
         }
 
         return {
