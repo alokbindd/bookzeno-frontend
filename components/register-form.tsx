@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,11 +9,11 @@ import { useAuth } from "@/lib/auth-context"
 import { toast } from "sonner"
 
 export function RegisterForm() {
-  const router = useRouter()
   const { register } = useAuth()
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -30,19 +29,39 @@ export function RegisterForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setLoading(true)
     setErrorMessage(null)
+    setSuccessMessage(null)
+
+    if (!/^[a-z0-9]+$/.test(formData.username)) {
+      setErrorMessage("Username can contain only lowercase letters (a-z) and numbers (0-9).")
+      return
+    }
+
+    if (
+      formData.password.length < 8
+      || !/[A-Z]/.test(formData.password)
+      || !/[a-z]/.test(formData.password)
+      || !/[0-9]/.test(formData.password)
+      || !/[^A-Za-z0-9]/.test(formData.password)
+    ) {
+      setErrorMessage("Password must be at least 8 characters and include uppercase, lowercase, number, and special character.")
+      return
+    }
+
+    setLoading(true)
 
     try {
-      await register(
+      const response = await register(
         formData.email,
         formData.password,
         formData.first_name,
         formData.last_name,
         formData.username
       )
-      toast.success("Registration successful. Please check your email to activate your account.")
-      router.push("/login")
+      const message = response?.message || "Registration successful. Check your email to activate."
+      setSuccessMessage(message)
+      toast.success(message, { duration: 3500 })
+      window.setTimeout(() => setSuccessMessage(null), 3500)
     } catch (error: any) {
       if (process.env.NODE_ENV !== "production") {
         console.error("Registration error:", error)
@@ -174,6 +193,12 @@ export function RegisterForm() {
       {errorMessage && (
         <p className="text-sm text-destructive">
           {errorMessage}
+        </p>
+      )}
+
+      {successMessage && (
+        <p className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+          {successMessage}
         </p>
       )}
 

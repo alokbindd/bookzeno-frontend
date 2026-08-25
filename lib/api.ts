@@ -1,4 +1,4 @@
-export const API_BASE_URL = "https://bookzeno-backend-vueb.onrender.com"
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "")
 
 // Custom error class for API errors
 export class APIError extends Error {

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Logo from "@/components/logo"
 import { LoginForm } from "@/components/login-form"
+import { TimedLoginMessage } from "@/components/timed-login-message"
 
 export const metadata: Metadata = {
   title: "Login - Bookzeno",
@@ -9,12 +10,20 @@ export const metadata: Metadata = {
 }
 
 interface LoginPageProps {
-  searchParams: Promise<{ message?: string }>
+  searchParams: Promise<{
+    message?: string
+    activated?: string
+    already?: string
+  }>
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams
   const message = params.message
+    || (params.activated === "true" ? "Account activated successfully. You can now log in." : null)
+    || (params.already === "true" ? "Your account is already active. You can log in." : null)
+    || (params.activated === "false" ? "Activation link is invalid or expired." : null)
+  const messageIsError = params.activated === "false"
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-secondary px-4 py-12">
@@ -30,9 +39,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             Sign in to your account
           </p>
           {message && (
-            <div className="mt-4 rounded-md bg-green-50 p-3 text-sm text-green-800 border border-green-200">
-              {message}
-            </div>
+            <TimedLoginMessage message={message} isError={messageIsError} />
           )}
         </div>
 

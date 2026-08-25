@@ -10,10 +10,12 @@ import { API_BASE_URL } from "@/lib/api"
 export function ForgotPasswordForm() {
   const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState("")
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
+    setSuccessMessage(null)
 
     try {
       const response = await fetch(`${API_BASE_URL}/api/accounts/password-reset/`, {
@@ -26,9 +28,12 @@ export function ForgotPasswordForm() {
       })
 
       if (response.ok) {
-        toast.success("If the email exists, a password reset link has been sent.")
-      } else {
         const data = await response.json()
+        const message = data.message || "If an account exists with this email, a reset link has been sent."
+        setSuccessMessage(message)
+        toast.success(message)
+      } else {
+        const data = await response.json().catch(() => ({}))
         toast.error(data.message || "Failed to send reset email.")
       }
     } catch (error: any) {
@@ -55,6 +60,12 @@ export function ForgotPasswordForm() {
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
+
+      {successMessage && (
+        <p className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+          {successMessage}
+        </p>
+      )}
 
       <Button type="submit" className="mt-2 w-full" disabled={loading}>
         {loading ? "Sending..." : "Send Reset Link"}

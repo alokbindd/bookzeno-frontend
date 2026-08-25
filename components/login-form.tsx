@@ -28,11 +28,23 @@ export function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setLoading(true)
     setErrorMessage(null)
 
+    const identifier = formData.email.trim()
+    if (!identifier) {
+      setErrorMessage("Enter your email or username.")
+      return
+    }
+
+    if (!formData.password) {
+      setErrorMessage("Enter your password.")
+      return
+    }
+
+    setLoading(true)
+
     try {
-      await login(formData.email, formData.password)
+      await login(identifier, formData.password)
       toast.success("Login successful!")
       router.push("/")
     } catch (error: any) {

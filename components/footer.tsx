@@ -29,8 +29,8 @@ export function Footer() {
                 { name: "Non-Fiction", slug: "non-fiction" },
                 { name: "Technology", slug: "technology" },
                 { name: "Romance", slug: "romance" },
-                { name: "Business", slug: "business" },
-                { name: "Science Fiction", slug: "science-fiction" },
+                { name: "Business", slug: "business-finance" },
+                { name: "Science Fiction", slug: "science" },
               ].map((item) => (
                 <li key={item.slug}>
                   <Link
